@@ -1,0 +1,138 @@
+/* ==========================================
+   1. RESET & BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   2. TOP HEADER / NAVBAR
+   ========================================== */
+header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 24px;
+}
+
+.navbar .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.navbar .left img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.navbar .center {
+    display: flex;
+    gap: 24px;
+}
+
+.navbar .center h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+}
+
+.navbar .center i {
+    font-style: normal;
+    color: #0056b3; /* Accent color for the program details */
+    margin-left: 6px;
+    font-weight: 400;
+}
+
+/* ==========================================
+   3. SIDEBAR NAVIGATION
+   ========================================== */
+.side.navbar {
+    position: fixed;
+    top: 70px; /* Aligns perfectly right below the header */
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 70px);
+    background-color: #1e293b; /* Sleek dark slate color */
+    padding: 24px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.side.navbar .nav {
+    width: 100%;
+}
+
+.side.navbar .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.side.navbar .list li {
+    padding: 14px 24px;
+    color: #cbd5e1;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Hover & Active States */
+.side.navbar .list li:hover {
+    background-color: #334155;
+    color: #ffffff;
+    border-left: 4px solid #3b82f6; /* Blue indicator strip */
+}
+
+/* ==========================================
+   4. RESPONSIVE DESIGN (Mobile Friendly)
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar .center {
+        display: none; /* Hides specific text center details on small screens */
+    }
+
+    .side.navbar {
+        width: 70px; /* Collapses sidebar into an icon bar size */
+    }
+
+    /* Hides text in sidebar links if you add icons later,
+       or just shrinks padding for mobile viewports */
+    .side.navbar .list li {
+        padding: 14px 12px;
+        text-align: center;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
